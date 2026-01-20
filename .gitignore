@@ -33,7 +33,8 @@ lerna-debug.log*
 *.sln
 *.sw?
 
-# Python (backend)
+# Python (backend) - Exclude entire backend folder
+backend/
 __pycache__/
 *.py[cod]
 *$py.class
@@ -46,6 +47,10 @@ ENV/
 *.egg-info/
 dist/
 *.egg
+*.env
+.env
+.env.local
+.env.*.local
 
 # Vercel
 .vercel
