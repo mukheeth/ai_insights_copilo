@@ -1,0 +1,73 @@
+{
+  "workspace-001": [
+    {
+      "id": "dataset-001",
+      "name": "Sales Performance Dataset",
+      "description": "Comprehensive sales data with regional breakdown",
+      "tables": 12,
+      "measures": 25,
+      "lastRefresh": "2024-01-15T08:00:00Z",
+      "size": "2.4 GB"
+    },
+    {
+      "id": "dataset-002",
+      "name": "Customer Analytics Dataset",
+      "description": "Customer segmentation and behavior analysis",
+      "tables": 8,
+      "measures": 18,
+      "lastRefresh": "2024-01-15T08:00:00Z",
+      "size": "1.8 GB"
+    },
+    {
+      "id": "dataset-003",
+      "name": "Product Performance Dataset",
+      "description": "Product sales, inventory, and profitability",
+      "tables": 10,
+      "measures": 22,
+      "lastRefresh": "2024-01-14T08:00:00Z",
+      "size": "3.1 GB"
+    }
+  ],
+  "workspace-002": [
+    {
+      "id": "dataset-004",
+      "name": "Financial Metrics Dataset",
+      "description": "Revenue, expenses, and financial KPIs",
+      "tables": 15,
+      "measures": 30,
+      "lastRefresh": "2024-01-14T08:00:00Z",
+      "size": "4.2 GB"
+    },
+    {
+      "id": "dataset-005",
+      "name": "Budget & Forecast Dataset",
+      "description": "Budget planning and forecasting data",
+      "tables": 9,
+      "measures": 20,
+      "lastRefresh": "2024-01-13T08:00:00Z",
+      "size": "1.5 GB"
+    }
+  ],
+  "workspace-003": [
+    {
+      "id": "dataset-006",
+      "name": "Marketing Campaign Dataset",
+      "description": "Campaign performance and ROI metrics",
+      "tables": 7,
+      "measures": 15,
+      "lastRefresh": "2024-01-16T08:00:00Z",
+      "size": "1.2 GB"
+    }
+  ],
+  "workspace-004": [
+    {
+      "id": "dataset-007",
+      "name": "Inventory Management Dataset",
+      "description": "Stock levels, turnover, and logistics",
+      "tables": 11,
+      "measures": 19,
+      "lastRefresh": "2024-01-13T08:00:00Z",
+      "size": "2.8 GB"
+    }
+  ]
+}

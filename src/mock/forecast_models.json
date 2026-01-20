@@ -1,0 +1,109 @@
+{
+  "models": [
+    {
+      "id": "linear-regression",
+      "name": "Linear Regression",
+      "description": "Simple linear trend analysis using least squares method",
+      "type": "regression",
+      "parameters": {
+        "slope": 12500,
+        "intercept": 120000,
+        "r_squared": 0.87
+      },
+      "forecast": [
+        { "month": "Jan", "historical": 120000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Feb", "historical": 135000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Mar", "historical": 142000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Apr", "historical": 138000, "predicted": null, "lower": null, "upper": null },
+        { "month": "May", "historical": 155000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Jun", "historical": 148000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Jul", "historical": null, "predicted": 162500, "lower": 150000, "upper": 175000 },
+        { "month": "Aug", "historical": null, "predicted": 175000, "lower": 161000, "upper": 189000 },
+        { "month": "Sep", "historical": null, "predicted": 187500, "lower": 172000, "upper": 203000 },
+        { "month": "Oct", "historical": null, "predicted": 200000, "lower": 183000, "upper": 217000 },
+        { "month": "Nov", "historical": null, "predicted": 212500, "lower": 194000, "upper": 231000 },
+        { "month": "Dec", "historical": null, "predicted": 225000, "lower": 205000, "upper": 245000 }
+      ],
+      "narrative": "Linear regression analysis indicates a steady upward trend with an average monthly growth of $12,500. The model shows strong predictive power (R² = 0.87) suggesting consistent growth patterns. Forecast suggests 52% growth over the next 6 months, driven by established market trends and seasonal factors."
+    },
+    {
+      "id": "polynomial-regression",
+      "name": "Polynomial Regression",
+      "description": "Non-linear trend analysis using polynomial curve fitting (degree 2)",
+      "type": "regression",
+      "parameters": {
+        "degree": 2,
+        "coefficients": [0.5, 8000, 100000],
+        "r_squared": 0.92
+      },
+      "forecast": [
+        { "month": "Jan", "historical": 120000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Feb", "historical": 135000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Mar", "historical": 142000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Apr", "historical": 138000, "predicted": null, "lower": null, "upper": null },
+        { "month": "May", "historical": 155000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Jun", "historical": 148000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Jul", "historical": null, "predicted": 168000, "lower": 155000, "upper": 181000 },
+        { "month": "Aug", "historical": null, "predicted": 185000, "lower": 170000, "upper": 200000 },
+        { "month": "Sep", "historical": null, "predicted": 205000, "lower": 188000, "upper": 222000 },
+        { "month": "Oct", "historical": null, "predicted": 228000, "lower": 209000, "upper": 247000 },
+        { "month": "Nov", "historical": null, "predicted": 254000, "lower": 233000, "upper": 275000 },
+        { "month": "Dec", "historical": null, "predicted": 283000, "lower": 260000, "upper": 306000 }
+      ],
+      "narrative": "Polynomial regression reveals an accelerating growth pattern, indicating increasing momentum over time. The quadratic model (R² = 0.92) captures non-linear trends better than linear regression, suggesting exponential growth acceleration. Forecast shows 91% growth over 6 months, with growth rate increasing each month. This pattern typically indicates market expansion or product adoption acceleration."
+    },
+    {
+      "id": "arima",
+      "name": "ARIMA (AutoRegressive Integrated Moving Average)",
+      "description": "Time series forecasting model accounting for trends, seasonality, and autocorrelation",
+      "type": "time_series",
+      "parameters": {
+        "order": [2, 1, 2],
+        "seasonal_order": [1, 1, 1, 12],
+        "aic": 1456.32
+      },
+      "forecast": [
+        { "month": "Jan", "historical": 120000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Feb", "historical": 135000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Mar", "historical": 142000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Apr", "historical": 138000, "predicted": null, "lower": null, "upper": null },
+        { "month": "May", "historical": 155000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Jun", "historical": 148000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Jul", "historical": null, "predicted": 165000, "lower": 152000, "upper": 178000 },
+        { "month": "Aug", "historical": null, "predicted": 172000, "lower": 158000, "upper": 186000 },
+        { "month": "Sep", "historical": null, "predicted": 178000, "lower": 163000, "upper": 193000 },
+        { "month": "Oct", "historical": null, "predicted": 185000, "lower": 169000, "upper": 201000 },
+        { "month": "Nov", "historical": null, "predicted": 192000, "lower": 175000, "upper": 209000 },
+        { "month": "Dec", "historical": null, "predicted": 210000, "lower": 192000, "upper": 228000 }
+      ],
+      "narrative": "ARIMA(2,1,2) model with seasonal components identifies both trend and cyclical patterns in the data. The model accounts for autocorrelation and seasonality, providing robust forecasts. The forecast indicates steady growth with seasonal peaks in December (210K), consistent with historical patterns. The model shows moderate confidence intervals, suggesting reliable predictions based on established time series patterns."
+    },
+    {
+      "id": "prophet",
+      "name": "Prophet (Facebook Time Series)",
+      "description": "Advanced time series forecasting with automatic seasonality detection and trend changepoints",
+      "type": "time_series",
+      "parameters": {
+        "growth": "linear",
+        "seasonality_mode": "multiplicative",
+        "changepoint_prior_scale": 0.05,
+        "uncertainty_samples": 1000
+      },
+      "forecast": [
+        { "month": "Jan", "historical": 120000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Feb", "historical": 135000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Mar", "historical": 142000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Apr", "historical": 138000, "predicted": null, "lower": null, "upper": null },
+        { "month": "May", "historical": 155000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Jun", "historical": 148000, "predicted": null, "lower": null, "upper": null },
+        { "month": "Jul", "historical": null, "predicted": 160000, "lower": 148000, "upper": 172000 },
+        { "month": "Aug", "historical": null, "predicted": 168000, "lower": 155000, "upper": 181000 },
+        { "month": "Sep", "historical": null, "predicted": 175000, "lower": 161000, "upper": 189000 },
+        { "month": "Oct", "historical": null, "predicted": 182000, "lower": 167000, "upper": 197000 },
+        { "month": "Nov", "historical": null, "predicted": 190000, "lower": 174000, "upper": 206000 },
+        { "month": "Dec", "historical": null, "predicted": 205000, "lower": 188000, "upper": 222000 }
+      ],
+      "narrative": "Prophet model with multiplicative seasonality detects both weekly and monthly patterns, automatically identifying trend changepoints. The model shows strong predictive accuracy with tight confidence intervals, indicating high confidence in forecasts. The forecast reveals steady growth trajectory with seasonal amplification in December (205K). Prophet's ability to handle missing data and outliers makes it ideal for business forecasting scenarios with irregular patterns."
+    }
+  ]
+}

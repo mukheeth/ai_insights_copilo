@@ -1,0 +1,42 @@
+[
+  {
+    "id": "workspace-001",
+    "name": "Sales Analytics Workspace",
+    "description": "Enterprise sales data and analytics",
+    "type": "Premium",
+    "users": 15,
+    "datasets": 8,
+    "reports": 12,
+    "lastUpdated": "2024-01-15T10:30:00Z"
+  },
+  {
+    "id": "workspace-002",
+    "name": "Finance & Operations",
+    "description": "Financial metrics and operational KPIs",
+    "type": "Pro",
+    "users": 8,
+    "datasets": 5,
+    "reports": 9,
+    "lastUpdated": "2024-01-14T14:20:00Z"
+  },
+  {
+    "id": "workspace-003",
+    "name": "Marketing Intelligence",
+    "description": "Marketing campaigns and customer insights",
+    "type": "Premium",
+    "users": 12,
+    "datasets": 6,
+    "reports": 11,
+    "lastUpdated": "2024-01-16T09:15:00Z"
+  },
+  {
+    "id": "workspace-004",
+    "name": "Supply Chain Analytics",
+    "description": "Inventory, logistics, and supply chain metrics",
+    "type": "Pro",
+    "users": 6,
+    "datasets": 4,
+    "reports": 7,
+    "lastUpdated": "2024-01-13T16:45:00Z"
+  }
+]

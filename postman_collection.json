@@ -1,0 +1,183 @@
+{
+  "info": {
+    "name": "Sales Insight Copilot - Backend Tests",
+    "_postman_id": "a1b2c3d4-e5f6-7890-1234-56789abcdef0",
+    "description": "Collection to test backend endpoints used by the frontend. Set variable `baseUrl` to http://localhost:8000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Root - GET /",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response has message', function () { const json = pm.response.json(); pm.expect(json).to.have.property('message'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Upload - POST /upload (form-data file)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ["sample.csv"]
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/upload",
+          "host": ["{{baseUrl}}"],
+          "path": ["upload"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Upload returns 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response contains preview, columns, rows', function () { const json = pm.response.json(); pm.expect(json).to.have.property('preview'); pm.expect(json).to.have.property('columns'); pm.expect(json).to.have.property('rows'); });",
+              "// Save response for subsequent requests",
+              "pm.environment.set('uploadedData', JSON.stringify(pm.response.json()));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "description": "Attach a sample CSV file to the `file` form field before running. Postman will prompt to select a local file for `sample.csv`."
+    },
+    {
+      "name": "Ask - POST /ask",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"Show sales by region\",\n  \"schema\": [\"sales\", \"region\", \"category\", \"order_date\", \"product\", \"customer\"]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ask",
+          "host": ["{{baseUrl}}"],
+          "path": ["ask"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "  const json = pm.response.json();",
+              "  pm.test('Ask response has chart/narrative/insights/intent', function () { pm.expect(json).to.have.property('chart'); pm.expect(json).to.have.property('narrative'); pm.expect(json).to.have.property('insights'); pm.expect(json).to.have.property('intent'); });",
+              "} else if (pm.response.code === 400) {",
+              "  pm.test('No dataset uploaded error', function () { const json = pm.response.json(); pm.expect(json).to.have.property('detail'); pm.expect(json.detail).to.include('No dataset'); });",
+              "} else {",
+              "  pm.test('Unexpected response code', function () { pm.expect(pm.response.code).to.be.oneOf([200,400]); });",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Forecast - POST /forecast",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"metric\": \"sales\",\n  \"periods\": 6\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/forecast", "host": ["{{baseUrl}}"], "path": ["forecast"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "  const json = pm.response.json();",
+              "  pm.test('Forecast response has data,summary,metric,periods', function () { pm.expect(json).to.have.property('data'); pm.expect(json).to.have.property('summary'); pm.expect(json).to.have.property('metric'); pm.expect(json).to.have.property('periods'); });",
+              "} else if (pm.response.code === 400) {",
+              "  pm.test('No dataset uploaded error', function () { const json = pm.response.json(); pm.expect(json).to.have.property('detail'); pm.expect(json.detail).to.include('No dataset'); });",
+              "} else {",
+              "  pm.test('Unexpected response code', function () { pm.expect(pm.response.code).to.be.oneOf([200,400]); });",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Report - POST /report",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/report",
+          "host": ["{{baseUrl}}"],
+          "path": ["report"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "  const json = pm.response.json();",
+              "  pm.test('Report response has stats,summary,insights', function () { pm.expect(json).to.have.property('stats'); pm.expect(json).to.have.property('summary'); pm.expect(json).to.have.property('insights'); });",
+              "} else if (pm.response.code === 400) {",
+              "  pm.test('No dataset uploaded error', function () { const json = pm.response.json(); pm.expect(json).to.have.property('detail'); pm.expect(json.detail).to.include('No dataset'); });",
+              "} else {",
+              "  pm.test('Unexpected response code', function () { pm.expect(pm.response.code).to.be.oneOf([200,400]); });",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}

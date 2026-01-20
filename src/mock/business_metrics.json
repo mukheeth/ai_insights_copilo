@@ -1,0 +1,112 @@
+[
+  {
+    "id": "metric-001",
+    "name": "Total Revenue",
+    "category": "Financial",
+    "definition": "The total amount of money generated from sales of products or services over a specific period",
+    "formula": "SUM(Sales[SalesAmount])",
+    "unit": "Currency",
+    "calculation": "Sum of all sales transactions",
+    "useCase": "Primary KPI for measuring business performance and growth",
+    "target": "Increase by 20% YoY"
+  },
+  {
+    "id": "metric-002",
+    "name": "Average Order Value (AOV)",
+    "category": "Sales",
+    "definition": "The average amount spent per order or transaction",
+    "formula": "DIVIDE(SUM(Sales[SalesAmount]), DISTINCTCOUNT(Sales[OrderID]))",
+    "unit": "Currency",
+    "calculation": "Total Revenue divided by Number of Orders",
+    "useCase": "Measures customer spending behavior and pricing effectiveness",
+    "target": "Maintain above $150 per order"
+  },
+  {
+    "id": "metric-003",
+    "name": "Customer Lifetime Value (CLV)",
+    "category": "Customer",
+    "definition": "The predicted total revenue a customer will generate throughout their relationship with the business",
+    "formula": "AVERAGE(Customer[TotalRevenue]) * AVERAGE(Customer[RetentionRate]) / (1 - AVERAGE(Customer[RetentionRate]))",
+    "unit": "Currency",
+    "calculation": "Average revenue per customer × Retention rate / (1 - Retention rate)",
+    "useCase": "Helps determine customer acquisition costs and long-term value",
+    "target": "CLV should be 3x Customer Acquisition Cost"
+  },
+  {
+    "id": "metric-004",
+    "name": "Year-over-Year Growth (YoY)",
+    "category": "Growth",
+    "definition": "The percentage change in a metric compared to the same period in the previous year",
+    "formula": "DIVIDE(SUM(Sales[SalesAmount]) - CALCULATE(SUM(Sales[SalesAmount]), SAMEPERIODLASTYEAR(Sales[Date])), CALCULATE(SUM(Sales[SalesAmount]), SAMEPERIODLASTYEAR(Sales[Date])))",
+    "unit": "Percentage",
+    "calculation": "(Current Period - Previous Period) / Previous Period × 100",
+    "useCase": "Measures business growth and market expansion",
+    "target": "Achieve 25% YoY growth"
+  },
+  {
+    "id": "metric-005",
+    "name": "Gross Profit Margin",
+    "category": "Financial",
+    "definition": "The percentage of revenue remaining after deducting cost of goods sold",
+    "formula": "DIVIDE(SUM(Sales[SalesAmount]) - SUM(Sales[CostOfGoodsSold]), SUM(Sales[SalesAmount]))",
+    "unit": "Percentage",
+    "calculation": "(Revenue - COGS) / Revenue × 100",
+    "useCase": "Indicates pricing strategy effectiveness and cost management",
+    "target": "Maintain above 40% margin"
+  },
+  {
+    "id": "metric-006",
+    "name": "Customer Acquisition Cost (CAC)",
+    "category": "Marketing",
+    "definition": "The total cost of acquiring a new customer, including marketing and sales expenses",
+    "formula": "DIVIDE(SUM(Marketing[TotalSpend]) + SUM(Sales[SalesCost]), DISTINCTCOUNT(Customers[CustomerID]))",
+    "unit": "Currency",
+    "calculation": "Total Marketing & Sales Costs / Number of New Customers",
+    "useCase": "Measures efficiency of customer acquisition strategies",
+    "target": "Keep CAC below $50 per customer"
+  },
+  {
+    "id": "metric-007",
+    "name": "Monthly Recurring Revenue (MRR)",
+    "category": "Financial",
+    "definition": "The predictable revenue a business expects to receive every month from subscriptions",
+    "formula": "SUMX(SUBSCRIPTIONS, SUBSCRIPTIONS[MonthlyPrice] * SUBSCRIPTIONS[Quantity])",
+    "unit": "Currency",
+    "calculation": "Sum of all monthly subscription revenues",
+    "useCase": "Key metric for SaaS and subscription-based businesses",
+    "target": "Grow MRR by 10% month-over-month"
+  },
+  {
+    "id": "metric-008",
+    "name": "Churn Rate",
+    "category": "Customer",
+    "definition": "The percentage of customers who stop using a service over a given period",
+    "formula": "DIVIDE(COUNT(Customers[ChurnedCustomers]), COUNT(Customers[TotalCustomers]))",
+    "unit": "Percentage",
+    "calculation": "Churned Customers / Total Customers × 100",
+    "useCase": "Measures customer retention and product satisfaction",
+    "target": "Keep churn rate below 5% monthly"
+  },
+  {
+    "id": "metric-009",
+    "name": "Net Promoter Score (NPS)",
+    "category": "Customer",
+    "definition": "A measure of customer satisfaction and loyalty based on likelihood to recommend",
+    "formula": "PERCENTAGE(Customers[NPS_Score] >= 9) - PERCENTAGE(Customers[NPS_Score] <= 6)",
+    "unit": "Score (-100 to 100)",
+    "calculation": "% Promoters - % Detractors",
+    "useCase": "Indicates customer satisfaction and brand advocacy",
+    "target": "Achieve NPS above 50"
+  },
+  {
+    "id": "metric-010",
+    "name": "Return on Investment (ROI)",
+    "category": "Financial",
+    "definition": "The ratio of net profit to total investment, expressed as a percentage",
+    "formula": "DIVIDE(SUM(Financials[NetProfit]) - SUM(Financials[Investment]), SUM(Financials[Investment]))",
+    "unit": "Percentage",
+    "calculation": "(Net Profit - Investment) / Investment × 100",
+    "useCase": "Measures profitability and efficiency of investments",
+    "target": "Achieve ROI above 20%"
+  }
+]

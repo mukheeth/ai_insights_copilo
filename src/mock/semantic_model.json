@@ -1,0 +1,127 @@
+{
+  "dataset-001": {
+    "name": "Sales Performance Dataset",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          { "name": "SalesID", "type": "Int64", "dataType": "Whole Number" },
+          { "name": "OrderDate", "type": "DateTime", "dataType": "Date" },
+          { "name": "SalesAmount", "type": "Decimal", "dataType": "Decimal Number" },
+          { "name": "Quantity", "type": "Int64", "dataType": "Whole Number" },
+          { "name": "ProductID", "type": "String", "dataType": "Text" },
+          { "name": "CustomerID", "type": "String", "dataType": "Text" },
+          { "name": "RegionID", "type": "String", "dataType": "Text" }
+        ]
+      },
+      {
+        "name": "Products",
+        "columns": [
+          { "name": "ProductID", "type": "String", "dataType": "Text" },
+          { "name": "ProductName", "type": "String", "dataType": "Text" },
+          { "name": "Category", "type": "String", "dataType": "Text" },
+          { "name": "SubCategory", "type": "String", "dataType": "Text" },
+          { "name": "UnitPrice", "type": "Decimal", "dataType": "Decimal Number" }
+        ]
+      },
+      {
+        "name": "Regions",
+        "columns": [
+          { "name": "RegionID", "type": "String", "dataType": "Text" },
+          { "name": "RegionName", "type": "String", "dataType": "Text" },
+          { "name": "Country", "type": "String", "dataType": "Text" },
+          { "name": "SalesManager", "type": "String", "dataType": "Text" }
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "name": "Total Sales",
+        "expression": "SUM(Sales[SalesAmount])",
+        "description": "Total sales amount across all transactions",
+        "format": "Currency"
+      },
+      {
+        "name": "Total Quantity",
+        "expression": "SUM(Sales[Quantity])",
+        "description": "Total quantity of products sold",
+        "format": "Whole Number"
+      },
+      {
+        "name": "Average Order Value",
+        "expression": "DIVIDE(SUM(Sales[SalesAmount]), DISTINCTCOUNT(Sales[SalesID]))",
+        "description": "Average value per order",
+        "format": "Currency"
+      },
+      {
+        "name": "Year over Year Growth",
+        "expression": "VAR CurrentYear = SUM(Sales[SalesAmount]) VAR PreviousYear = CALCULATE(SUM(Sales[SalesAmount]), SAMEPERIODLASTYEAR(Sales[OrderDate])) RETURN DIVIDE(CurrentYear - PreviousYear, PreviousYear)",
+        "description": "Year-over-year sales growth percentage",
+        "format": "Percentage"
+      },
+      {
+        "name": "Top 10 Products Revenue",
+        "expression": "CALCULATE(SUM(Sales[SalesAmount]), TOPN(10, VALUES(Products[ProductName]), SUM(Sales[SalesAmount]), DESC))",
+        "description": "Revenue from top 10 products",
+        "format": "Currency"
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "Date",
+        "type": "Date",
+        "hierarchy": ["Year", "Quarter", "Month", "Day"]
+      },
+      {
+        "name": "Region",
+        "type": "Geography",
+        "hierarchy": ["Country", "RegionName", "SalesManager"]
+      },
+      {
+        "name": "Product",
+        "type": "Product",
+        "hierarchy": ["Category", "SubCategory", "ProductName"]
+      },
+      {
+        "name": "Customer",
+        "type": "Customer",
+        "hierarchy": ["CustomerSegment", "CustomerName"]
+      }
+    ]
+  },
+  "dataset-002": {
+    "name": "Customer Analytics Dataset",
+    "tables": [
+      {
+        "name": "Customers",
+        "columns": [
+          { "name": "CustomerID", "type": "String", "dataType": "Text" },
+          { "name": "CustomerName", "type": "String", "dataType": "Text" },
+          { "name": "Segment", "type": "String", "dataType": "Text" },
+          { "name": "LifetimeValue", "type": "Decimal", "dataType": "Decimal Number" }
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "name": "Customer Count",
+        "expression": "DISTINCTCOUNT(Customers[CustomerID])",
+        "description": "Total number of unique customers",
+        "format": "Whole Number"
+      },
+      {
+        "name": "Average Lifetime Value",
+        "expression": "AVERAGE(Customers[LifetimeValue])",
+        "description": "Average customer lifetime value",
+        "format": "Currency"
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "Customer Segment",
+        "type": "Segment",
+        "hierarchy": ["Segment", "CustomerName"]
+      }
+    ]
+  }
+}

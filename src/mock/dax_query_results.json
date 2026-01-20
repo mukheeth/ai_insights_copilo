@@ -1,0 +1,43 @@
+{
+  "queries": [
+    {
+      "query": "EVALUATE SUMMARIZE(Sales, Regions[RegionName], \"Total Sales\", SUM(Sales[SalesAmount]))",
+      "description": "Total Sales by Region",
+      "results": [
+        { "RegionName": "North America", "Total Sales": 2450000 },
+        { "RegionName": "Europe", "Total Sales": 1890000 },
+        { "RegionName": "Asia Pacific", "Total Sales": 1650000 },
+        { "RegionName": "Latin America", "Total Sales": 980000 },
+        { "RegionName": "Middle East & Africa", "Total Sales": 720000 }
+      ]
+    },
+    {
+      "query": "EVALUATE TOPN(10, SUMMARIZE(Sales, Products[ProductName], \"Revenue\", SUM(Sales[SalesAmount])), [Revenue], DESC)",
+      "description": "Top 10 Products by Revenue",
+      "results": [
+        { "ProductName": "Enterprise Software Suite", "Revenue": 450000 },
+        { "ProductName": "Cloud Infrastructure Pro", "Revenue": 380000 },
+        { "ProductName": "Data Analytics Platform", "Revenue": 320000 },
+        { "ProductName": "Security Solution Premium", "Revenue": 290000 },
+        { "ProductName": "Business Intelligence Tool", "Revenue": 265000 },
+        { "ProductName": "CRM Enterprise Edition", "Revenue": 240000 },
+        { "ProductName": "API Gateway Enterprise", "Revenue": 220000 },
+        { "ProductName": "Database Management System", "Revenue": 195000 },
+        { "ProductName": "DevOps Automation Suite", "Revenue": 180000 },
+        { "ProductName": "Mobile App Platform", "Revenue": 165000 }
+      ]
+    },
+    {
+      "query": "EVALUATE ADDCOLUMNS(SUMMARIZE(Sales, Sales[OrderDate]), \"Monthly Sales\", SUM(Sales[SalesAmount]))",
+      "description": "Monthly Sales Trend",
+      "results": [
+        { "OrderDate": "2024-01-01", "Monthly Sales": 520000 },
+        { "OrderDate": "2024-02-01", "Monthly Sales": 580000 },
+        { "OrderDate": "2024-03-01", "Monthly Sales": 610000 },
+        { "OrderDate": "2024-04-01", "Monthly Sales": 590000 },
+        { "OrderDate": "2024-05-01", "Monthly Sales": 650000 },
+        { "OrderDate": "2024-06-01", "Monthly Sales": 680000 }
+      ]
+    }
+  ]
+}
