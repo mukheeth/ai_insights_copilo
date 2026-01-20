@@ -730,8 +730,8 @@ const Analytics = () => {
                     </div>
                     
                     <div className="flex-1 text-center">
-                      <h2 className="text-xl font-bold text-gray-800 mb-3">AI Copilot</h2>
-                      <p className="text-gray-600 mb-4 text-sm">
+                      <h2 className="text-xl font-bold text-black mb-3">AI Copilot</h2>
+                      <p className="text-black mb-4 text-sm">
                         Ask questions about your data in natural language and get instant insights
                       </p>
                       
